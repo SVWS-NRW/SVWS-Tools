@@ -160,6 +160,12 @@ function handleRequest(req, res) {
     return serveFile(res, file)
   }
 
+  // Die Laufbahnplanung lädt /Impressum.md und /Datenschutz.md absolut vom Server-Wurzelpfad. Eine Weiterleitung
+  // zum SVWS-Server würde dort an CORS scheitern und die App bliebe weiß. Ein lokales 404 behandelt sie sauber.
+  if (pathname === '/Impressum.md' || pathname === '/Datenschutz.md') {
+    return send(res, 404, { 'Content-Type': 'text/plain; charset=utf-8' }, 'Nicht gefunden')
+  }
+
   // Alles andere gehört zum SVWS-Server (/, /admin, /debug, …)
   const { serverUrl } = readConfig()
   if (!serverUrl) return redirect(res, SETUP_PATH)
