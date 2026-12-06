@@ -12,7 +12,7 @@ Rund um den SVWS-Server gibt es mehrere eigenständige Web-Anwendungen („SVWS-
 |---|---|---|---|
 | Konferenz | `SVWS-NRW/SVWS-Conference` | `svws-conference-<version>-webserver.zip` | `konferenz/` |
 | Import | `SVWS-NRW/SVWS-Import` | `SVWS-Import-<version>-webapp.zip` | `import/` |
-| Prognos | `SVWS-NRW/SVWS-Prognos` | `SVWS-Prognos-<version>-webserver.zip` | `prognos/` |
+| Prognos | `SVWS-NRW/SVWS-Prognos` | `SVWS-Prognos-<version>-webapp.zip` | `prognos/` |
 | GradeHub | `SVWS-NRW/SVWS-GradeHub` | `gradehub-<version>-webserver.zip` | `gradehub/` |
 | Laufbahnplanung | `SVWS-NRW/SVWS-Server` | `SVWS-Laufbahnplanung-<version>.zip` | `laufbahn/` |
 | Startseite | dieses Repository | – | `start/` |

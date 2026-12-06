@@ -22,7 +22,7 @@
     "name": "prognos",
     "title": "SVWS-Prognos",
     "repo": "SVWS-NRW/SVWS-Prognos",
-    "asset": "SVWS-Prognos-{version}-webserver.zip",
+    "asset": "SVWS-Prognos-{version}-webapp.zip",
     "version": null
   },
   {
