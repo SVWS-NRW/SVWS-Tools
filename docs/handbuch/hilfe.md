@@ -39,7 +39,7 @@ Das Tool muss eine Version enthalten, die `svws-tools-config.js` unterstützt. P
 Die Links der Startseite sind relativ (`../../`, `../../admin`) und setzen voraus, dass die Startseite unter `/app/start/` des SVWS-Servers liegt.
 
 **Nach einem Update fehlen meine Einstellungen.**
-Das Skript `install-svws-tools-latest.sh` löscht den Zielordner vollständig. Sichern Sie `start/sichtbarkeit.js` und `start/svws-tools-config.js` vorher, oder aktualisieren Sie per `unzip -o`. Siehe [Kapitel 2](installation-svws-server.md).
+Das Skript `install-svws-tools-latest.sh` behält nur `start/sichtbarkeit.js`, `start/svws-tools-config.js`, `<tool>/impressum.js` und `<tool>/impressum.md`. Andere selbst angelegte Dateien im Apps-Verzeichnis löscht es. Aktualisieren Sie in diesem Fall per `unzip -o`. Siehe [Kapitel 2](installation-svws-server.md).
 
 ## Weitere Hilfe
 

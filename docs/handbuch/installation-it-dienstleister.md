@@ -77,7 +77,7 @@ Releases werden signiert, wenn der Signier-Token beim Veröffentlichen zur Verf�
 Für die Bereitstellung unter `/app/start` folgen Sie [Kapitel 2](installation-svws-server.md). Für den Betrieb in mehreren Schulen oder bei vielen Updates:
 
 - Ein Update besteht aus dem Entpacken des neuen ZIP und einem Neustart des SVWS-Servers.
-- Eigene Einstellungen (`start/sichtbarkeit.js`, `start/svws-tools-config.js`) liegen nicht im Paket und werden bei einem Update mit `unzip -o` bzw. `Expand-Archive -Force` nicht überschrieben. Das Skript `install-svws-tools-latest.sh` löscht sie dagegen, siehe Kapitel 2.
+- Eigene Einstellungen (`start/sichtbarkeit.js`, `start/svws-tools-config.js`) liegen nicht im Paket und werden bei einem Update mit `unzip -o` bzw. `Expand-Archive -Force` nicht überschrieben. Das Skript `install-svws-tools-latest.sh` behält sie ebenfalls und entfernt zusätzlich veraltete Dateien früherer Versionen, siehe Kapitel 2.
 - Kacheln ausblenden und die Server-Adresse in den Tools vorbelegen: [Konfiguration](konfiguration.md).
 
 ## Empfehlung für die Einführung

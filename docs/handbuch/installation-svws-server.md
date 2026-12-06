@@ -47,9 +47,9 @@ sudo systemctl restart svws.service
 
 Voraussetzungen: `curl` und `unzip`.
 
-> **Achtung:** Das Skript **löscht das Zielverzeichnis vollständig** und legt es neu an. Dabei gehen Ihre eigenen Dateien `start/sichtbarkeit.js` und `start/svws-tools-config.js` verloren (siehe [Konfiguration](konfiguration.md)). Sichern Sie diese Dateien vorher und legen Sie sie nach dem Update wieder ab. Für Updates ist Variante B schonender.
+Das Skript ersetzt den Inhalt des Zielverzeichnisses durch das neue Paket, sodass keine alten Dateien früherer Versionen zurückbleiben. **Eigene Dateien bleiben erhalten:** `start/sichtbarkeit.js`, `start/svws-tools-config.js` sowie `<tool>/impressum.js` und `<tool>/impressum.md` (siehe [Konfiguration](konfiguration.md)). Alle anderen Dateien im Zielverzeichnis, die nicht zum Paket gehören, werden gelöscht. Das Skript lädt das Paket zuerst vollständig herunter, bevor es etwas im Zielverzeichnis ändert.
 
-### Variante B: von Hand (auch für Updates)
+### Variante B: von Hand
 
 ```bash
 cd /tmp
@@ -59,7 +59,7 @@ sudo unzip -o svws-tools-${tag#v}.zip -d /opt/app/svws/tools
 sudo systemctl restart svws.service
 ```
 
-`unzip -o` überschreibt die mitgelieferten Dateien und lässt Ihre eigenen Dateien (`sichtbarkeit.js`, `svws-tools-config.js`) unberührt. Passen Sie den Zielordner an Ihr `AppsPath` an.
+`unzip -o` überschreibt die mitgelieferten Dateien und lässt alle anderen Dateien unberührt. Dateien, die in einer neuen Version entfallen sind, bleiben dabei jedoch liegen. Passen Sie den Zielordner an Ihr `AppsPath` an.
 
 ## Windows-Server
 
@@ -82,7 +82,7 @@ Tragen Sie in den Tools die **Server-URL** zunächst von Hand ein. Wie die Adres
 
 ## Aktualisieren
 
-Spielen Sie das neue ZIP wie bei der Installation ein (Linux Variante B bzw. Windows Schritt 2) und starten Sie den SVWS-Server neu.
+Spielen Sie das neue ZIP wie bei der Installation ein (Linux Skript oder Variante B, bzw. Windows Schritt 2) und starten Sie den SVWS-Server neu.
 
 Welche Tool-Version enthalten ist, steht in `versions.json` im Apps-Verzeichnis. Der SVWS-Server liefert die Datei nicht aus, sie dient nur der Dokumentation. Öffnen Sie sie direkt auf dem Server.
 
