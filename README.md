@@ -21,6 +21,7 @@ Hintergrund und Entscheidungen: [docs/adr/adr001-svws-tools-deployment.md](docs/
 ```
 svws-tools-<version>.zip
 ├── start/          Startseite (aus src/start) mit Vorlage sichtbarkeit.example.js
+├── svws-tools-config.example.js   Vorlage für die gemeinsame Server-Vorbelegung
 ├── konferenz/      SVWS-Conference
 ├── import/         SVWS-Import
 ├── prognos/        SVWS-Prognos
@@ -96,11 +97,56 @@ Ersetzt wird das erste Vorkommen. Fehlt die Datei oder die gesuchte Stelle, z. B
 
 **Fehlerhaftes Tool-Release überspringen:** `version` von `null` auf die letzte funktionierende Version setzen. Hatte das Asset in dieser Version einen anderen Namen, muss auch `asset` angepasst werden.
 
+## Windows-Installer (Electron)
+
+Zusätzlich zum ZIP für den SVWS-Server entsteht `SVWS-Tools-Setup-<version>.exe`, ein Installer für Windows-Arbeitsplätze. Er enthält dieselben Tools wie das ZIP und startet mit der Startseite. Die Tools laufen lokal in der App, es ist kein Webserver nötig.
+
+- **Erster Start:** Die App fragt die Adresse des SVWS-Servers ab (z. B. `https://svws.schule.de`) und optional ein Standard-Schema und speichert beides in `%APPDATA%\SVWS Tools\config.json`. Ohne diese Adresse sind die Kacheln SVWS-Client, SVWS-Admin und Open-API nicht erreichbar.
+- **Später ändern:** Menü *Datei → SVWS-Server einstellen …*
+- Client, Admin, Open-API und Dokumentation öffnen im Standardbrowser, die Tools im App-Fenster. Die Tools Import und Prognos fragen ihre Verbindungsdaten (Server, Schema, Benutzer) weiterhin selbst ab.
+- Die Server-Adresse steht den Tools als Vorbelegung unter `app/svws-tools-config.js` zur Verfügung (`window.SVWS_TOOLS_CONFIG.serverUrl` und optional `.schema`). Auf dem SVWS-Server kann der IT-Dienstleister die Datei aus `svws-tools-config.example.js` im Apps-Verzeichnis anlegen (nicht im Paket enthalten, damit Updates sie nicht überschreiben; neu angelegte Dateien erst nach Neustart des SVWS-Servers erreichbar).
+- Der Installer fragt Installationsordner und Installationsart (nur für den aktuellen Benutzer oder für alle Benutzer) ab, legt Desktop-Symbol und Startmenüeintrag (Ordner *SVWS*) an und startet die App am Ende.
+
+### Installation durch den IT-Dienstleister
+
+Der Installer ist ein NSIS-Installer (electron-builder) und unterstützt die üblichen Parameter. Die Parameter und das Verhalten sind noch nicht auf Windows getestet, siehe ADR 002:
+
+| Parameter | Wirkung |
+|---|---|
+| `/S` | Stille Installation ohne Dialoge |
+| `/D=<Ordner>` | Installationsordner, muss der **letzte** Parameter sein, **ohne Anführungszeichen** (auch bei Leerzeichen), z. B. `/D=\\server\freigabe\SVWS-Tools` oder `/D=C:\Program Files\SVWS Tools` |
+| `/allusers` | Für alle Benutzer installieren (erfordert Administratorrechte) |
+| `/currentuser` | Nur für den aktuellen Benutzer |
+
+```bat
+SVWS-Tools-Setup-<version>.exe /S /allusers /D=C:\Program Files\SVWS Tools
+SVWS-Tools-Setup-<version>.exe /S /D=\\server\freigabe\SVWS-Tools
+```
+
+Die Deinstallation läuft mit `"<Installationsordner>\Uninstall SVWS Tools.exe" /S`.
+
+**Vorgaben für alle Arbeitsplätze:** Liegt neben `SVWS Tools.exe` im Installationsordner eine Datei `svws-tools.config.json`, nutzt die App deren Werte, solange der Benutzer noch keine eigene Server-Adresse gespeichert hat. Dann entfällt die Einrichtungsseite beim ersten Start. Bei einer Installation auf einem Netzlaufwerk gilt die Datei für alle Benutzer:
+
+```json
+{ "serverUrl": "https://svws.schule.de", "schema": "schulname" }
+```
+
+`schema` ist optional. Die Eingaben des Benutzers (*Datei → SVWS-Server einstellen …*) haben Vorrang. Ob die Datei eine Neuinstallation oder ein Update im selben Ordner übersteht, ist nicht geprüft. Im Zweifel nach dem Update neu ablegen.
+
+**Netzlaufwerk:** Programmdateien liegen auf dem Netzlaufwerk, Einstellungen des Benutzers (`config.json`, Browserdaten) bleiben lokal in `%APPDATA%\SVWS Tools`. Der Start von einem Netzlaufwerk ist langsamer als lokal. Der Benutzer braucht Leserechte, die Installation Schreibrechte auf der Freigabe. Die Verknüpfungen werden auf dem Rechner angelegt, auf dem der Installer läuft.
+
+```bash
+npm run electron:dev          # Tools bauen und die App lokal starten
+npm run electron:build:win    # Tools bauen und release/SVWS-Tools-Setup-<version>.exe erzeugen
+```
+
+Der Windows-Installer lässt sich auch unter Linux bauen (benötigt Wine). Das Icon liegt in [electron/](electron/) (`icon.svg` ist die Quelle, `icon.png` 256×256 wird daraus erzeugt). Hintergrund: [docs/adr/adr002-electron-installer.md](docs/adr/adr002-electron-installer.md)
+
 ## Voraussetzungen
 
 - Node.js ≥ 20
 - `zip` und `unzip`
-- für Releases: [GitHub CLI](https://cli.github.com/) (`gh auth login`)
+- für Releases: [GitHub CLI](https://cli.github.com/) (`gh auth login`) und Wine (Windows-Installer unter Linux)
 
 Der Build braucht keine GitHub-API und unterliegt daher keinem API-Limit: Das aktuelle Release ermittelt er über die Weiterleitung von `https://github.com/<repo>/releases/latest`, die ZIPs lädt er über die öffentlichen Download-Links.
 
@@ -123,11 +169,13 @@ npm run release 0.1.0    # feste Version (z. B. für das erste Release)
 
 Das Skript [scripts/release.mjs](scripts/release.mjs) führt nacheinander aus:
 
-1. Prüfen der Voraussetzungen (sauberes Arbeitsverzeichnis, `gh` angemeldet, Upstream vorhanden)
+1. Prüfen der Voraussetzungen (sauberes Arbeitsverzeichnis, `gh` angemeldet, Upstream vorhanden) und, falls der Token da ist, PIN-Abfrage für die Signierung
 2. `npm version …` – erhöht die Version in `package.json`, erzeugt Commit und Tag `v<version>`
-3. `npm run build` – baut das Paket
+3. `npm run release:build` – baut das ZIP-Paket und den Windows-Installer, danach Signierung des Installers
 4. `git push --follow-tags` – pusht Commit und Tag
-5. `npm run release:github` – legt den Release-Entwurf „Release `<version>`“ mit `svws-tools-<version>.zip` und den erzeugten Release-Notes an
+5. `npm run release:github` – legt den Release-Entwurf „Release `<version>`“ mit `svws-tools-<version>.zip`, `SVWS-Tools-Setup-<version>.exe` und den erzeugten Release-Notes an
+
+**Signierung:** Ist der SafeNet-USB-Token eingesteckt und `winsign` ([svws-sign-linux](../svws-sign-linux)) im `PATH`, fragt das Skript zu Beginn einmal die PIN ab (verdeckt, wird nirgends gespeichert) und signiert den Installer vor dem Upload. Ohne Token wird mit Warnung unsigniert veröffentlicht, `npm run release -- --no-sign` überspringt die Signierung. Details: [ADR 002](docs/adr/adr002-electron-installer.md).
 
 Anschließend auf GitHub unter **Releases** den Entwurf prüfen und mit **Publish release** veröffentlichen. Erst danach liefert die Latest-URL das neue Paket aus.
 
