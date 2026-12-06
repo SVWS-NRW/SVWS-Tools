@@ -46,6 +46,7 @@
       "shortcutName": "SVWS-Tools",
       "menuCategory": "SVWS",
       "allowToChangeInstallationDirectory": true,
+      "include": "installer/installer.nsh",
       "allowElevation": true,
       "perMachine": false,
       "runAfterFinish": true,
