@@ -1,16 +1,59 @@
 {
   "name": "svws-tools",
-  "version": "0.0.1",
+  "version": "1.5.1",
   "description": "Bündelt die Web-Apps der SVWS-Tools zu einem ZIP-Paket für den SVWS-Server-Installer",
   "private": true,
   "type": "module",
+  "main": "electron/main.cjs",
   "license": "BSD-3-Clause",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "electron:dev": "npm run build && GSETTINGS_SCHEMA_DIR=$HOME/.local/share/electron-schemas electron . --no-sandbox --ozone-platform=x11",
+    "electron:build:win": "npm run build && electron-builder --win nsis --publish never",
     "release": "node scripts/release.mjs",
-    "release:github": "gh release create v$npm_package_version --draft --title \"Release $npm_package_version\" --notes-file release/RELEASE_NOTES.md release/svws-tools-$npm_package_version.zip"
+    "release:build": "npm run build && electron-builder --win nsis --publish never",
+    "release:github": "gh release create v$npm_package_version --draft --title \"Release $npm_package_version\" --notes-file release/RELEASE_NOTES.md release/svws-tools-$npm_package_version.zip release/SVWS-Tools-Setup-$npm_package_version.exe"
   },
   "engines": {
     "node": ">=20"
+  },
+  "build": {
+    "appId": "de.skinwalker.svws-tools",
+    "productName": "SVWS Tools",
+    "artifactName": "SVWS-Tools-${version}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/svws-tools",
+        "to": "svws-tools"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "electron/icon.png"
+    },
+    "nsis": {
+      "artifactName": "SVWS-Tools-Setup-${version}.${ext}",
+      "oneClick": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SVWS-Tools",
+      "menuCategory": "SVWS",
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^42.3.1",
+    "electron-builder": "^26.8.1"
   }
 }

@@ -175,7 +175,7 @@ const ZIP_FILE = join(RELEASE_DIR, zipName)
 rmSync(BUILD_DIR, { recursive: true, force: true })
 // Pakete früherer Versionen entfernen, damit in release/ nur das aktuelle liegt
 for (const file of existsSync(RELEASE_DIR) ? readdirSync(RELEASE_DIR) : []) {
-  if (/^svws-tools(-\d+\.\d+\.\d+)?\.zip$/.test(file)) rmSync(join(RELEASE_DIR, file))
+  if (/^svws-tools(-\d+\.\d+\.\d+)?\.zip$|^SVWS-Tools-Setup-.*\.exe(\.blockmap)?$/.test(file)) rmSync(join(RELEASE_DIR, file))
 }
 rmSync(NOTES_FILE, { force: true })
 mkdirSync(DOWNLOAD_CACHE_DIR, { recursive: true })
@@ -231,6 +231,19 @@ if (existsSync(startPage)) {
   ].join('\n')
   writeFileSync(join(PACKAGE_DIR, 'start', 'sichtbarkeit.example.js'), exampleJs)
 }
+
+// Vorlage für svws-tools-config.js: gemeinsame Vorbelegung der Tools (Server-Adresse).
+// Die echte Datei legt der IT-Dienstleister an; sie wird nicht mitgeliefert. Die Electron-App erzeugt sie selbst.
+// Sie liegt in start/, weil der SVWS-Server unter /app/ nur Dateien innerhalb eines App-Ordners ausliefert.
+writeFileSync(join(PACKAGE_DIR, 'start', 'svws-tools-config.example.js'), [
+  '// Gemeinsame Vorbelegung für die SVWS-Tools.',
+  '// Als svws-tools-config.js in diesen Ordner kopieren und anpassen.',
+  'window.SVWS_TOOLS_CONFIG = {',
+  '  serverUrl: "https://svws.schule.de",',
+  '  schema: "" // optional: Standard-Schema',
+  '};',
+  '',
+].join('\n'))
 
 // Inhalt ohne umschließenden Ordner packen: Die Tool-Ordner liegen im ZIP auf oberster Ebene
 execFileSync('zip', ['-q', '-r', '-X', ZIP_FILE, '.'], { cwd: PACKAGE_DIR, stdio: 'inherit' })
