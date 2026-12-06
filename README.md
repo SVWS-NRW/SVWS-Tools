@@ -20,8 +20,7 @@ Hintergrund und Entscheidungen: [docs/adr/adr001-svws-tools-deployment.md](docs/
 
 ```
 svws-tools-<version>.zip
-├── start/          Startseite (aus src/start) mit Vorlage sichtbarkeit.example.js
-├── svws-tools-config.example.js   Vorlage für die gemeinsame Server-Vorbelegung
+├── start/          Startseite (aus src/start) mit Vorlagen sichtbarkeit.example.js und svws-tools-config.example.js
 ├── konferenz/      SVWS-Conference
 ├── import/         SVWS-Import
 ├── prognos/        SVWS-Prognos
@@ -104,7 +103,7 @@ Zusätzlich zum ZIP für den SVWS-Server entsteht `SVWS-Tools-Setup-<version>.ex
 - **Erster Start:** Die App fragt die Adresse des SVWS-Servers ab (z. B. `https://svws.schule.de`) und optional ein Standard-Schema und speichert beides in `%APPDATA%\SVWS Tools\config.json`. Ohne diese Adresse sind die Kacheln SVWS-Client, SVWS-Admin und Open-API nicht erreichbar.
 - **Später ändern:** Menü *Datei → SVWS-Server einstellen …*
 - Client, Admin, Open-API und Dokumentation öffnen im Standardbrowser, die Tools im App-Fenster. Die Tools Import und Prognos fragen ihre Verbindungsdaten (Server, Schema, Benutzer) weiterhin selbst ab.
-- Die Server-Adresse steht den Tools als Vorbelegung unter `app/svws-tools-config.js` zur Verfügung (`window.SVWS_TOOLS_CONFIG.serverUrl` und optional `.schema`). Auf dem SVWS-Server kann der IT-Dienstleister die Datei aus `svws-tools-config.example.js` im Apps-Verzeichnis anlegen (nicht im Paket enthalten, damit Updates sie nicht überschreiben; neu angelegte Dateien erst nach Neustart des SVWS-Servers erreichbar).
+- Die Server-Adresse steht den Tools als Vorbelegung unter `app/start/svws-tools-config.js` zur Verfügung (`window.SVWS_TOOLS_CONFIG.serverUrl` und optional `.schema`). Auf dem SVWS-Server kann der IT-Dienstleister die Datei aus `start/svws-tools-config.example.js` anlegen (nicht im Paket enthalten, damit Updates sie nicht überschreiben; neu angelegte Dateien erst nach Neustart des SVWS-Servers erreichbar).
 - Der Installer fragt Installationsordner und Installationsart (nur für den aktuellen Benutzer oder für alle Benutzer) ab, legt Desktop-Symbol und Startmenüeintrag (Ordner *SVWS*) an und startet die App am Ende.
 
 ### Installation durch den IT-Dienstleister

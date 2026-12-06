@@ -234,7 +234,8 @@ if (existsSync(startPage)) {
 
 // Vorlage für svws-tools-config.js: gemeinsame Vorbelegung der Tools (Server-Adresse).
 // Die echte Datei legt der IT-Dienstleister an; sie wird nicht mitgeliefert. Die Electron-App erzeugt sie selbst.
-writeFileSync(join(PACKAGE_DIR, 'svws-tools-config.example.js'), [
+// Sie liegt in start/, weil der SVWS-Server unter /app/ nur Dateien innerhalb eines App-Ordners ausliefert.
+writeFileSync(join(PACKAGE_DIR, 'start', 'svws-tools-config.example.js'), [
   '// Gemeinsame Vorbelegung für die SVWS-Tools.',
   '// Als svws-tools-config.js in diesen Ordner kopieren und anpassen.',
   'window.SVWS_TOOLS_CONFIG = {',

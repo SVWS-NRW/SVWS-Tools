@@ -16,7 +16,7 @@ const path = require('node:path')
 const PREFERRED_PORT = 47831
 const START_PATH = '/app/start/'
 const SETUP_PATH = '/setup'
-const CONFIG_JS_PATH = '/app/svws-tools-config.js'
+const CONFIG_JS_PATH = '/app/start/svws-tools-config.js'
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',

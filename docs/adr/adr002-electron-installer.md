@@ -79,11 +79,11 @@ Grenzen:
 
 ### Vorbelegung der Tools: `svws-tools-config.js`
 
-Die Tools sollen die Server-Adresse als Vorbelegung ihres Feldes „Server-URL“ übernehmen. Dazu gibt es eine gemeinsame Datei `app/svws-tools-config.js` (neben den Tool-Ordnern), die `window.SVWS_TOOLS_CONFIG = { serverUrl: "…", schema: "…" }` setzt (`schema` ist optional, leer = kein Default).
+Die Tools sollen die Server-Adresse als Vorbelegung ihres Feldes „Server-URL“ übernehmen. Dazu gibt es eine gemeinsame Datei `start/svws-tools-config.js` (URL `/app/start/svws-tools-config.js`). Sie liegt in `start/` und nicht auf oberster Ebene, weil der SVWS-Server unter `/app/` nur Dateien innerhalb eines App-Ordners ausliefert (siehe ADR 001), die `window.SVWS_TOOLS_CONFIG = { serverUrl: "…", schema: "…" }` setzt (`schema` ist optional, leer = kein Default).
 
 - In der Electron-App erzeugt der lokale Server die Datei aus der gespeicherten Adresse.
-- Auf dem SVWS-Server legt sie der IT-Dienstleister an, wie `start/sichtbarkeit.js`. Das Paket enthält nur die Vorlage `svws-tools-config.example.js` (vom Build erzeugt), damit ein Update die Datei nicht überschreibt. Wie bei `sichtbarkeit.js` wird eine neu angelegte Datei erst nach einem Neustart des SVWS-Servers ausgeliefert.
-- Jedes Tool bindet die Datei optional per `<script src="../svws-tools-config.js">` in der `index.html` ein und liest `window.SVWS_TOOLS_CONFIG?.serverUrl` und `?.schema` nur als Standardwert. Gespeicherte oder eingegebene Werte des Tools haben Vorrang. Fehlt die Datei (HTTP 404), ändert sich nichts.
+- Auf dem SVWS-Server legt sie der IT-Dienstleister an, wie `start/sichtbarkeit.js`. Das Paket enthält nur die Vorlage `start/svws-tools-config.example.js` (vom Build erzeugt), damit ein Update die Datei nicht überschreibt. Wie bei `sichtbarkeit.js` wird eine neu angelegte Datei erst nach einem Neustart des SVWS-Servers ausgeliefert.
+- Jedes Tool bindet die Datei optional per `<script src="../start/svws-tools-config.js">` in der `index.html` ein und liest `window.SVWS_TOOLS_CONFIG?.serverUrl` und `?.schema` nur als Standardwert. Gespeicherte oder eingegebene Werte des Tools haben Vorrang. Fehlt die Datei (HTTP 404), ändert sich nichts.
 - Nur Server-Adresse und Schema werden übergeben, keine Zugangsdaten.
 - JavaScript statt JSON aus demselben Grund wie bei `sichtbarkeit.js` (ADR 001).
 
