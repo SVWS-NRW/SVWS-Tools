@@ -174,7 +174,7 @@ Das Skript [scripts/release.mjs](scripts/release.mjs) führt nacheinander aus:
 2. `npm version …` – erhöht die Version in `package.json`, erzeugt Commit und Tag `v<version>`
 3. `npm run release:build` – baut das ZIP-Paket und den Windows-Installer, danach Signierung des Installers
 4. `git push --follow-tags` – pusht Commit und Tag
-5. `npm run release:github` – legt den Release-Entwurf „Release `<version>`“ mit `svws-tools-<version>.zip`, `SVWS-Tools-Setup-<version>.exe` und den erzeugten Release-Notes an
+5. `npm run release:github` – legt den Release-Entwurf „Release `<version>`“ mit `svws-tools-<version>.zip`, `SVWS-Tools-Setup-<version>.exe`, `setup-svws-tools-debian.sh` und den erzeugten Release-Notes an
 
 **Signierung:** Ist der SafeNet-USB-Token eingesteckt und `winsign` ([svws-sign-linux](../svws-sign-linux)) im `PATH`, fragt das Skript zu Beginn einmal die PIN ab (verdeckt, wird nirgends gespeichert) und signiert den Installer vor dem Upload. Ohne Token wird mit Warnung unsigniert veröffentlicht, `npm run release -- --no-sign` überspringt die Signierung. Details: [ADR 002](docs/adr/adr002-electron-installer.md).
 

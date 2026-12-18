@@ -12,7 +12,7 @@
     "electron:build:win": "npm run build && electron-builder --win nsis --publish never",
     "release": "node scripts/release.mjs",
     "release:build": "npm run build && electron-builder --win nsis --publish never",
-    "release:github": "gh release create v$npm_package_version --draft --title \"Release $npm_package_version\" --notes-file release/RELEASE_NOTES.md release/svws-tools-$npm_package_version.zip release/SVWS-Tools-Setup-$npm_package_version.exe"
+    "release:github": "gh release create v$npm_package_version --draft --title \"Release $npm_package_version\" --notes-file release/RELEASE_NOTES.md release/svws-tools-$npm_package_version.zip release/SVWS-Tools-Setup-$npm_package_version.exe scripts/setup-svws-tools-debian.sh"
   },
   "engines": {
     "node": ">=20"

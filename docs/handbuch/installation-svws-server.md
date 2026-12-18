@@ -45,6 +45,13 @@ Das Skript [setup-svws-tools-debian.sh](../../scripts/setup-svws-tools-debian.sh
 3. Es wählt die zur Server-Version passende SVWS-Tools-Version und installiert sie in das Apps-Verzeichnis. Ist diese Version schon installiert, passiert nichts und der Server wird nicht neu gestartet. Eigene Dateien bleiben erhalten (siehe Variante B).
 4. Es startet den SVWS-Server neu und prüft, ob er läuft.
 
+Das Skript liegt als Datei am neuesten Release und hat immer denselben Namen:
+
+```bash
+curl -fsSLO https://github.com/SVWS-NRW/SVWS-Tools/releases/latest/download/setup-svws-tools-debian.sh
+chmod +x setup-svws-tools-debian.sh
+```
+
 ```bash
 sudo ./setup-svws-tools-debian.sh --check      # nur prüfen, nichts ändern
 sudo ./setup-svws-tools-debian.sh              # installieren bzw. aktualisieren

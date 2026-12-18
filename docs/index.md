@@ -35,6 +35,7 @@ Auf der [Release-Seite](https://github.com/SVWS-NRW/SVWS-Tools/releases/latest) 
 |---|---|
 | `SVWS-Tools-Setup-<version>.exe` | Windows-Installer (Desktop-App) |
 | `svws-tools-<version>.zip` | Paket für den SVWS-Server (alle Tools und Startseite) |
+| `setup-svws-tools-debian.sh` | Installations- und Update-Skript für Debian/Ubuntu-Server (siehe [Kapitel 2](handbuch/installation-svws-server.md)) |
 
 ## Entwicklerdokumentation
 
