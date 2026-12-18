@@ -13,6 +13,7 @@ Rund um den SVWS-Server gibt es mehrere eigenständige Web-Anwendungen („SVWS-
 | Konferenz | `SVWS-NRW/SVWS-Conference` | `svws-conference-<version>-webserver.zip` | `konferenz/` |
 | Import | `SVWS-NRW/SVWS-Import` | `SVWS-Import-<version>-webapp.zip` | `import/` |
 | Prognos | `SVWS-NRW/SVWS-Prognos` | `SVWS-Prognos-<version>-webapp.zip` | `prognos/` |
+| Foto | `SVWS-NRW/SVWS-Foto` | `svws-foto-<version>-webserver.zip` | `foto/` |
 | GradeHub | `SVWS-NRW/SVWS-GradeHub` | `gradehub-<version>-webserver.zip` | `gradehub/` |
 | Laufbahnplanung | `SVWS-NRW/SVWS-Server` | `SVWS-Laufbahnplanung-<version>.zip` | `laufbahn/` |
 | Startseite | dieses Repository | – | `start/` |
@@ -54,7 +55,7 @@ Die Datei [tools.json](../../tools.json) listet alle Tools. Ein Eintrag hat dies
 
 ### Ordnernamen
 
-Die Zielordner im Paket sind verbindlich: `konferenz`, `import`, `prognos`, `gradehub`, `laufbahn`, `start`.
+Die Zielordner im Paket sind verbindlich: `konferenz`, `import`, `prognos`, `foto`, `gradehub`, `laufbahn`, `start`.
 
 ### Startseite
 

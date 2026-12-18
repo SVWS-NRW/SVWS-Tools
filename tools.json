@@ -26,6 +26,13 @@
     "version": null
   },
   {
+    "name": "foto",
+    "title": "SVWS-Foto",
+    "repo": "SVWS-NRW/SVWS-Foto",
+    "asset": "svws-foto-{version}-webserver.zip",
+    "version": null
+  },
+  {
     "name": "gradehub",
     "title": "SVWS-GradeHub",
     "repo": "SVWS-NRW/SVWS-GradeHub",

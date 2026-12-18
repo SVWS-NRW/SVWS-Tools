@@ -8,6 +8,7 @@ Die **SVWS-Tools** sind eine Sammlung von Web-Anwendungen rund um den SVWS-Serve
 | SVWS-Konferenz | Konferenzübersicht mit Noten aus dem Server | [SVWS-Conference](https://github.com/SVWS-NRW/SVWS-Conference) |
 | SVWS-Import | Daten aus Fremdprogrammen in den Server importieren | [SVWS-Import](https://github.com/SVWS-NRW/SVWS-Import) |
 | SVWS-Prognos | Abschlussprognosen berechnen | [SVWS-Prognos](https://github.com/SVWS-NRW/SVWS-Prognos) |
+| SVWS-Foto | Schüler- und Lehrerfotos zuordnen | [SVWS-Foto](https://github.com/SVWS-NRW/SVWS-Foto) |
 | SVWS-GradeHub | Notenerfassung und Rückmeldungen | [SVWS-GradeHub](https://github.com/SVWS-NRW/SVWS-GradeHub) |
 | SVWS-Laufbahnplanung | Laufbahnplanung der gymnasialen Oberstufe | [SVWS-Server](https://github.com/SVWS-NRW/SVWS-Server) |
 

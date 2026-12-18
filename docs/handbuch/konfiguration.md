@@ -23,6 +23,7 @@ Sie entscheiden, welche Kacheln die Schule auf der Startseite sieht.
      "admin": false,
      "dokumentation": true,
      "konferenz": true,
+     "foto": true,
      "gradehub": true,
      "import": true,
      "laufbahn": true,

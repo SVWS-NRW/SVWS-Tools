@@ -10,6 +10,7 @@ Der SVWS-Server kann die Tools selbst ausliefern. Alle Benutzerinnen und Benutze
 | `https://<server>/app/import/` | SVWS-Import |
 | `https://<server>/app/prognos/` | SVWS-Prognos |
 | `https://<server>/app/konferenz/` | SVWS-Konferenz |
+| `https://<server>/app/foto/` | SVWS-Foto |
 | `https://<server>/app/gradehub/` | SVWS-GradeHub |
 | `https://<server>/app/laufbahn/` | SVWS-Laufbahnplanung |
 
@@ -23,7 +24,7 @@ Der SVWS-Server liefert unter `/app/<Ordnername>/` die Dateien aus einem **Apps-
 "AppsPath" : "/opt/app/svws/tools"
 ```
 
-Das Paket `svws-tools-<version>.zip` enthält je Tool einen Ordner (`start`, `import`, `prognos`, …). Sie entpacken es **direkt** in dieses Apps-Verzeichnis, ohne einen zusätzlichen Ordner darum.
+Das Paket `svws-tools-<version>.zip` enthält je Tool einen Ordner (`start`, `import`, `prognos`, `foto`, …). Sie entpacken es **direkt** in dieses Apps-Verzeichnis, ohne einen zusätzlichen Ordner darum.
 
 > **Wichtig:** Der SVWS-Server liest die vorhandenen Dateien nur **beim Start**. Nach jeder Installation, nach einem Update und nach dem Anlegen neuer Dateien müssen Sie den SVWS-Server **neu starten**. Änderungen an bereits vorhandenen Dateien wirken dagegen sofort.
 

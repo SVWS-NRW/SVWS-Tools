@@ -24,6 +24,7 @@ svws-tools-<version>.zip
 ├── konferenz/      SVWS-Conference
 ├── import/         SVWS-Import
 ├── prognos/        SVWS-Prognos
+├── foto/           SVWS-Foto
 ├── gradehub/       SVWS-GradeHub
 ├── laufbahn/       SVWS-Laufbahnplanung (aus dem SVWS-Server-Release)
 └── versions.json   Paketversion und enthaltene Tool-Versionen
@@ -41,6 +42,7 @@ window.SVWS_TOOLS_SICHTBARKEIT = {
   "admin": false,
   "dokumentation": true,
   "konferenz": true,
+  "foto": true,
   "gradehub": true,
   "import": true,
   "laufbahn": true,
